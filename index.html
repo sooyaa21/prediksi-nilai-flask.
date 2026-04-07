@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Predictor & Analytics</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 20px 0; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 500px; text-align: center; }
+        h2 { color: #2c3e50; }
+        input { width: 80%; padding: 12px; margin: 15px 0; border: 2px solid #eee; border-radius: 10px; font-size: 16px; }
+        button { width: 80%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        .result { margin-top: 20px; padding: 15px; background: #d4edda; color: #155724; border-radius: 10px; font-size: 1.2em; font-weight: bold; }
+        .graph-area { margin-top: 30px; border-top: 2px solid #f4f7f6; padding-top: 20px; }
+        img { width: 100%; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>AI Prediksi Nilai</h2>
+        <form action="/predict" method="POST">
+            <input type="number" step="0.1" name="jam_belajar" placeholder="Masukkan Jam Belajar" required>
+            <button type="submit">Prediksi & Tampilkan Grafik</button>
+        </form>
+
+        {% if hasil_teks %}
+            <div class="result">{{ hasil_teks }}</div>
+            
+            <div class="graph-area">
+                <h4>Visualisasi Data:</h4>
+                <img src="{{ url_for('static', filename='plot.png') }}?{{ range(1, 99999) | random }}" alt="Grafik Prediksi">
+                <p style="font-size: 12px; color: #888;">*Titik biru menunjukkan estimasi posisi Anda</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
